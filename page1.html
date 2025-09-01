@@ -1,0 +1,317 @@
+ <!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Revver — E‑commerce Homepage Clone</title>
+  <style>
+    /* Basic CSS reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+          .logo{font-weight:700;font-size:22px}
+    .logo span{color: red;}
+    .logo span:hover{
+      color: red;
+    }
+    html,body,#app{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;line-height:1.4;color:#111;background:#fff}
+
+    /* Container */
+    .container{max-width:1200px;margin:0 auto;padding:18px}
+
+    /* Header */
+    header{border-bottom:1px solid #eee;background:#fff;position:sticky;top:0;z-index:50}
+    .topbar{display:flex;align-items:center;gap:18px;height:72px}
+    .brand{font-weight:800;font-size:24px;letter-spacing:1px}
+    .search{flex:1;max-width:540px}
+    .search input{width:100%;padding:10px 14px;border-radius:999px;border:1px solid #e6e6e6;background:#fbfbfb}
+    nav.main{display:flex;gap:18px;justify-content:center;padding:12px 0;font-weight:600;color:#333}
+    nav.main a{color:inherit;text-decoration:none}
+
+    .icons{display:flex;gap:10px}
+    .icon-btn{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;background:#fff;border:1px solid transparent}
+
+    /* Hero and right promos */
+    .hero-row{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+    .hero{position:relative;border-radius:20px;overflow:hidden}
+    .hero img{width:100%;height:420px;object-fit:cover;display:block}
+    .hero .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0));}
+    .hero .content{position:absolute;left:28px;top:28px;color:#fff}
+    .hero h1{font-size:36px;line-height:1.02;margin-bottom:8px}
+    .hero p{opacity:.9;margin-bottom:12px}
+    .btn{display:inline-block;background:#e03131;color:#fff;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700}
+
+    .promo-col{display:grid;grid-auto-rows:1fr;gap:14px}
+    .promo{position:relative;border-radius:14px;overflow:hidden}
+    .promo img{width:100%;height:200px;object-fit:cover;display:block}
+    .promo .promo-text{position:absolute;left:16px;top:14px;color:#fff}
+    .badge{background:#ff4d4f;color:#fff;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px}
+
+    /* Categories */
+    .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .cat{position:relative;border-radius:14px;overflow:hidden}
+    .cat img{width:100%;height:160px;object-fit:cover}
+    .cat .cat-body{position:absolute;left:12px;bottom:12px;color:#fff}
+
+    /* Products grid */
+    .products{background:#fafafa;padding:26px 0;margin-top:18px}
+    .products .head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:#fff;border-radius:12px;padding:10px;border:1px solid #eee}
+    .card img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+    .card .title{font-weight:700;margin-top:10px;font-size:14px}
+    .price-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+    .price{font-weight:800}
+    .old{color:#8b8b8b;text-decoration:line-through}
+    .add{margin-top:10px;display:block;text-align:center;padding:9px 8px;background:#111;color:#fff;border-radius:999px;text-decoration:none;font-weight:700}
+
+    /* CTA Banner */
+    .cta{margin-top:22px;border-radius:18px;padding:28px;display:flex;align-items:center;gap:20px;background:linear-gradient(90deg,#ff6b6b,#ff8fa3);color:#fff}
+    .cta .cta-text h3{font-size:24px;margin-bottom:6px}
+
+    /* Newsletter */
+    .newsletter{background:#fff;padding:20px;border-radius:12px;margin-top:18px;border:1px solid #eee;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .newsletter input{padding:10px 12px;border-radius:999px;border:1px solid #e9e9e9;width:70%}
+    .newsletter button{padding:10px 14px;border-radius:999px;background:#111;color:#fff;border:none}
+
+    /* Footer */
+    footer{background:#111;color:#ddd;margin-top:24px;padding:28px;border-radius:8px}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .footer h4{color:#fff;margin-bottom:10px}
+    .small{font-size:13px;color:#bdbdbd}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .hero img{height:320px}
+      .card img{height:200px}
+    }
+    @media(max-width:760px){
+      .hero-row{grid-template-columns:1fr}
+      .promo-col{grid-auto-rows:200px}
+      nav.main{display:none}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .categories{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:420px){
+      .grid{grid-template-columns:1fr}
+      .topbar{height:auto;padding:10px 0;gap:8px}
+      .hero h1{font-size:28px}
+    }
+ 
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <div class="container topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+           <div class="logo"> Y < R <span> Shop</span></div>
+        </div>
+        <div class="search">
+          <input placeholder="Search for products, brands and more" />
+        </div>
+        <div class="icons">
+          <div class="icon-btn">♡</div>
+          <div class="icon-btn">🛒<span style="font-size:11px;margin-left:6px;font-weight:800;color:#e03131">3</span></div>
+        </div>
+      </div>
+      <div class="container">
+        <nav class="main">
+         <a href="index.html" class="active">Home</a> 
+         <a href="page1.html">Shop</a> 
+         <a href="page2.html">Features <span class="hot">HOT</span></a> 
+        <a href="page3.html">Blog</a> 
+        <a href="page4.html">About</a> 
+        <a href="page5.html">Contact</a> 
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-row">
+        <div class="hero">
+          <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1600&auto=format&fit=crop" alt="hero" />
+          <div class="overlay"></div>
+          <div class="content">
+            <div style="background:rgba(0,0,0,0.35);padding:12px;border-radius:8px;display:inline-block">
+              <h1>EXTREMELY <br/>GORGEOUS LAYOUT</h1>
+              <p>Modern fashion essentials curated for you. Discover new arrivals and seasonal steals.</p>
+              <a class="btn" href="#">Shop Now</a>
+            </div>
+          </div>
+        </div>
+        <div class="promo-col">
+          <div class="promo">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=1200&auto=format&fit=crop" alt="promo1" />
+            <div class="promo-text">
+              <div class="badge">UP TO 50% OFF</div>
+              <h3 style="margin-top:8px">Mid‑Season Sale</h3>
+              <a class="btn" href="#" style="background:#fff;color:#111;margin-top:10px;padding:8px 12px;border-radius:999px;display:inline-block;font-weight:700">Explore</a>
+            </div>
+          </div>
+          <div class="promo">
+            <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop" alt="promo2" />
+            <div class="promo-text">
+              <div class="badge">TRENDING</div>
+              <h3 style="margin-top:8px">New Looks</h3>
+              <a class="btn" href="#" style="background:#fff;color:#111;margin-top:10px;padding:8px 12px;border-radius:999px;display:inline-block;font-weight:700">Explore</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories">
+        <div class="cat"><img src="https://images.unsplash.com/photo-1520972279812-24153e5e76f2?q=80&w=1200&auto=format&fit=crop" alt="cat1" /><div class="cat-body"><div class="badge">50% OFF</div><h3 style="margin-top:8px">Dresses</h3></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200&auto=format&fit=crop" alt="cat2" /><div class="cat-body"><div class="badge">NEW</div><h3 style="margin-top:8px">Shoes</h3></div></div>
+        <div class="cat"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="cat3" /><div class="cat-body"><div class="badge">HOT</div><h3 style="margin-top:8px">Accessories</h3></div></div>
+      </section>
+
+      <section class="products">
+        <div class="head">
+          <div>
+            <h2 style="font-size:20px;font-weight:800">Featured Products</h2>
+            <p class="small">Fresh drops you\'ll love</p>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button style="padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Newest</button>
+            <button style="padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">Best Sellers</button>
+            <button style="padding:8px 12px;border-radius:999px;border:1px solid #ddd;background:#fff">On Sale</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <!-- Repeat product cards -->
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=1200&auto=format&fit=crop" alt="p1" />
+            <div class="title">Floral Summer Dress</div>
+            <div class="small">★★★★ 4.5</div>
+            <div class="price-row"><div class="price">$39</div><div class="old">$69</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1520972279812-24153e5e76f2?q=80&w=1200&auto=format&fit=crop" alt="p2" />
+            <div class="title">Casual Stripe Tee</div>
+            <div class="small">★★★★ 4.2</div>
+            <div class="price-row"><div class="price">$19</div><div class="old">$29</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="p3" />
+            <div class="title">Denim Jacket</div>
+            <div class="small">★★★ 3.8</div>
+            <div class="price-row"><div class="price">$59</div><div class="old">$79</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop" alt="p4" />
+            <div class="title">Wrap Midi Dress</div>
+            <div class="small">★★★★ 4.3</div>
+            <div class="price-row"><div class="price">$44</div><div class="old">$64</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1472417583565-62e7bdeda490?q=80&w=1200&auto=format&fit=crop" alt="p5" />
+            <div class="title">Linen Shirt</div>
+            <div class="small">★★★★ 4.1</div>
+            <div class="price-row"><div class="price">$29</div><div class="old">$39</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1516822003754-cca485356ecb?q=80&w=1200&auto=format&fit=crop" alt="p6" />
+            <div class="title">Pleated Skirt</div>
+            <div class="small">★★★ 4.0</div>
+            <div class="price-row"><div class="price">$35</div><div class="old">$59</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1544441893-675973e31968?q=80&w=1200&auto=format&fit=crop" alt="p7" />
+            <div class="title">Oversized Sweater</div>
+            <div class="small">★★★★ 4.2</div>
+            <div class="price-row"><div class="price">$42</div><div class="old">$59</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+          <div class="card">
+            <img src="https://images.unsplash.com/photo-1514996937319-344454492b37?q=80&w=1200&auto=format&fit=crop" alt="p8" />
+            <div class="title">Ruffle Mini Dress</div>
+            <div class="small">★★★★ 4.3</div>
+            <div class="price-row"><div class="price">$33</div><div class="old">$49</div></div>
+            <a class="add" href="#">Add to Cart</a>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="cta-text">
+          <p style="font-weight:700;opacity:.9">LIMITED OFFER</p>
+          <h3>Get 50% OFF Summer Styles</h3>
+          <p class="small">Use code <strong>SUNNY50</strong> at checkout.</p>
+        </div>
+        <div style="margin-left:auto">
+          <a class="btn" href="#" style="background:#fff;color:#111;margin-right:8px">Shop Women</a>
+          <a class="btn" href="#" style="background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff">Shop Men</a>
+        </div>
+      </section>
+
+      <section class="newsletter">
+        <div>
+          <h4 style="margin-bottom:6px">Join our newsletter</h4>
+          <p class="small">Be first to know about new arrivals, sales and exclusive drops.</p>
+        </div>
+        <div style="flex:1;text-align:right">
+          <input type="email" placeholder="Enter your email" />
+          <button>Subscribe</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="font-weight:800;font-size:18px">REVVER</div>
+            <p class="small" style="margin-top:8px">Premium fashion marketplace with worldwide shipping.</p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul class="small">
+              <li>Women</li>
+              <li>Men</li>
+              <li>Kids</li>
+              <li>Gift Cards</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul class="small">
+              <li>About</li>
+              <li>Careers</li>
+              <li>Press</li>
+              <li>Sustainability</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <ul class="small">
+              <li>Shipping</li>
+              <li>Returns</li>
+              <li>FAQ</li>
+              <li>Contact</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top:18px;font-size:13px;color:#9a9a9a">© "+ new Date().getFullYear() + " Revver Co. All rights reserved.</div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

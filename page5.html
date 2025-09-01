@@ -1,0 +1,286 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Form | Yeamine</title>
+  <style>
+    /* ========== Base Styles ========== */
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    section {
+      background-color: #fff;
+      padding: 30px;
+      max-width: 900px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      border-radius: 15px;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h2 {
+      font-size: 28px;
+      text-align: center;
+      color: #4a4a4a;
+      margin-bottom: 20px;
+    }
+
+    /* ========== Contact Info ========== */
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideInLeft 1.2s ease-in-out;
+    }
+
+    .contact-info p {
+      margin-bottom: 10px;
+      color: #555;
+      font-size: 16px;
+    }
+
+    .contact-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .contact-info li {
+      margin-bottom: 8px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .contact-info a {
+      color: #6e8efb;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      color: #a777e3;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .social-icons img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .social-icons img:hover {
+      transform: scale(1.2);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ========== Contact Form ========== */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: slideInRight 1.2s ease-in-out;
+    }
+
+    label {
+      font-weight: bold;
+      color: #444;
+      font-size: 14px;
+    }
+
+    input,
+    textarea {
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #6e8efb;
+      box-shadow: 0 0 8px #a777e3;
+    }
+
+    button {
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      border: none;
+      padding: 12px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #5a7cfb, #9367e3);
+      transform: scale(1.05);
+    }
+
+    /* ========== Toast Notification ========== */
+    #toast {
+      visibility: hidden;
+      min-width: 200px;
+      background-color: #6e8efb;
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 12px;
+      position: fixed;
+      z-index: 1;
+      right: 20px;
+      bottom: 20px;
+      font-size: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+
+    #toast.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* ========== Animations ========== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+                 .logo{font-weight:700;font-size:22px}
+    .logo span{color: red;}
+    .logo span:hover{
+      color: red;
+    }
+</style>
+  </style>
+</head>
+<body>
+  <!-- Contact Section -->
+  <section>
+     <div class="logo"> Y < R Online shop<span>Contact</span></div>
+    <div class="contact-container">
+      <!-- Contact Info -->
+      <div class="contact-info">
+           <p style="margin-top: 20px;">&copy; 2025 Y > R Online Shop | Designed with by yeamine Molla | All rights reserved.</p>
+      
+        <ul>
+           
+          <li class="box"><strong>📧Email:</strong> <a href="yeaminemolla64@gmail.com">yeaminemolla64@gmail.com</a></li>
+                    <li><strong>📞 Phone: </strong> +880-1719636528 </li>
+          <li><strong>Location:</strong> Khulna, Bangladesh</li>
+          <li><strong>Available:</strong> Freelance & collaborations</li>
+        </ul>
+        <div class="social-icons">
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733547.png" alt="Facebook"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733558.png" alt="Twitter"></a>
+          <a href="#"><img src="https://cdn-icons-png.flaticon.com/24/733/733609.png" alt="GitHub"></a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <form id="contact-form">
+        <label>Your Name</label>
+        <input name="name" placeholder="Enter your name" required />
+
+        <label>Email</label>
+        <input name="email" type="email" placeholder="you@example.com" required />
+
+        <label>Message</label>
+        <textarea name="message" rows="5" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div id="toast">Your message has been sent! 🎉</div>
+
+  <!-- JavaScript -->
+  <script>
+    const form = document.getElementById("contact-form");
+    const toast = document.getElementById("toast");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      // Simple validation
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      if (!name || !email || !message) {
+        alert("Please fill out all fields!");
+        return;
+      }
+
+      // Show toast notification
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+</body>
+</html>

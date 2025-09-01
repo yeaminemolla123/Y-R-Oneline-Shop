@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fashion Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root{
+      --brand:#e63946;
+      --dark:#232b33;
+      --text:#2e3640;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Poppins, sans-serif;background:#fff;color:var(--text)}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1200px,90%);margin:auto}
+
+    /* Header */
+    header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:10}
+    .topbar{background:#f9f9f9;font-size:13px;padding:.3rem 0;color:#666}
+    .topbar .container{display:flex;justify-content:space-between}
+    .navbar{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .logo{font-weight:700;font-size:22px;color:var(--brand)}
+    nav{display:flex;gap:20px}
+    nav a{font-weight:500;padding:.4rem .8rem;border-radius:6px}
+    nav a:hover,nav a.active{background:var(--brand);color:#fff}
+    .icons{display:flex;gap:15px;font-size:18px;color:#444}
+
+    /* Hero Banner */
+    .hero{position:relative}
+    .hero img{width:100%;height:420px;object-fit:cover;border-radius:8px}
+    .hero-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;text-align:center}
+    .hero-text h1{font-size:48px;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+    .btn{background:var(--brand);color:#fff;border:none;padding:.8rem 1.4rem;border-radius:6px;font-weight:600;cursor:pointer;margin-top:12px}
+
+    /* Section Title */
+    h2.section-title{text-align:center;font-size:24px;margin:40px 0 20px;font-weight:600}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+    .card{border:1px solid #eee;border-radius:8px;overflow:hidden;text-align:center;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+    .card img{height:260px;object-fit:cover}
+    .card h4{font-size:15px;margin:12px 0 6px}
+    .card p{font-size:14px;color:#888;margin-bottom:10px}
+    .price{font-weight:600;margin-bottom:10px}
+    .btn-sm{background:var(--brand);color:#fff;padding:.5rem 1rem;border:none;border-radius:4px;font-size:14px;cursor:pointer}
+
+    /* Promo Section */
+    .promo{margin:50px 0;text-align:center}
+    .promo img{width:100%;border-radius:8px}
+    .promo h2{font-size:36px;margin:20px 0;font-weight:700}
+
+    /* Blog Section */
+    .blog{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+    .blog-card{border:1px solid #eee;border-radius:8px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+    .blog-card img{height:200px;width:100%;object-fit:cover}
+    .blog-card .content{padding:16px}
+    .blog-card h4{margin-bottom:8px;font-size:18px}
+    .blog-card p{font-size:14px;color:#666}
+
+    /* Footer */
+    footer{background:#111;color:#bbb;padding:40px 0;margin-top:50px}
+    .footer{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
+    .footer h4{color:#fff;margin-bottom:12px}
+    .footer ul{list-style:none;padding:0;display:grid;gap:6px}
+    .footer a{color:#bbb;font-size:14px}
+    .newsletter input{width:100%;padding:.7rem;border:none;border-radius:4px;margin:8px 0}
+    .newsletter button{width:100%}
+    .copyright{text-align:center;font-size:13px;color:#777;margin-top:20px}
+             .logo{font-weight:700;font-size:22px}
+    .logo span{color: red;}
+    .logo span:hover{
+      color: red;
+    }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>Welcome visitor! <a href="#">Login</a> or <a href="#">Create an Account</a></span>
+      <span>Call us: (123) 456-7890</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo"> Y < R <span>Blog STORE</span></div>
+      <nav>
+        <a href="index.html" class="active">Home</a> 
+         <a href="page1.html">Shop</a> 
+         <a href="page2.html">Features <span class="hot">HOT</span></a> 
+        <a href="page3.html">Blog</a> 
+        <a href="page4.html">About</a> 
+        <a href="page5.html">Contact</a> 
+      </nav>
+      <div class="icons">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-regular fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1600&auto=format&fit=crop" alt="Hero" />
+    <div class="hero-text">
+      <h1>DISCOUNT OFFERS</h1>
+      <button class="btn">SHOP NOW</button>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="container">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth11/400/300" alt="Product" />
+        <h4>Stylish Top</h4>
+        <p>$49.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth12/400/300" alt="Product" />
+        <h4>Summer Dress</h4>
+        <p>$89.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth13/400/300" alt="Product" />
+        <h4>Casual Shirt</h4>
+        <p>$59.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth14/400/300" alt="Product" />
+        <h4>Men’s Jacket</h4>
+        <p>$120.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sale Banner -->
+  <section class="promo container">
+    <img src="https://images.unsplash.com/photo-1503342394128-c104d54dba01?q=80&w=1600&auto=format&fit=crop" alt="Sale" />
+    <h2>SALE UP TO 70% OFF</h2>
+    <button class="btn">SHOP NOW</button>
+  </section>
+
+  <!-- New Arrivals -->
+  <section class="container">
+    <h2 class="section-title">New Arrivals</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth15/400/300" alt="Product" />
+        <h4>Denim Jeans</h4>
+        <p>$79.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth16/400/300" alt="Product" />
+        <h4>Leather Shoes</h4>
+        <p>$150.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth17/400/300" alt="Product" />
+        <h4>Wool Sweater</h4>
+        <p>$99.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+      <div class="card">
+        <img src="https://picsum.photos/seed/cloth18/400/300" alt="Product" />
+        <h4>Casual Blazer</h4>
+        <p>$140.00</p>
+        <button class="btn-sm">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog Section -->
+  <section class="container">
+    <h2 class="section-title">From the Blog</h2>
+    <div class="blog">
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/blog1/400/200" alt="Blog 1" />
+        <div class="content">
+          <h4>Latest Fashion Trends</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Read more...</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/blog2/400/200" alt="Blog 2" />
+        <div class="content">
+          <h4>How to Style Casual Wear</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Read more...</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/blog3/400/200" alt="Blog 3" />
+        <div class="content">
+          <h4>Top Accessories for Summer</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Read more...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer">
+      <div>
+        <h4>About Us</h4>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis nec condimentum quam.</p>
+      </div>
+      <div>
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a href="#">My Account</a></li>
+          <li><a href="#">Order History</a></li>
+          <li><a href="#">Wishlist</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="newsletter">
+        <h4>Newsletter</h4>
+        <input type="email" placeholder="Your email address" />
+        <button class="btn">Subscribe</button>
+      </div>
+    </div>
+    <div class="copyright">© 2024 Your Store. All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
